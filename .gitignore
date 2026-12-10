@@ -2,6 +2,5 @@
 /node_modules/
 /test-results/
 /playwright-report/
-/releases/
 /.wp-env.override.json
 .phpunit.result.cache
