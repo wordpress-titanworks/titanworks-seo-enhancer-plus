@@ -1,0 +1,157 @@
+# Copyright (C) 2026 TitanWorks
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-10T20:16:07+00:00\n"
+"Project-Id-Version: TitanWorks SEO Enhancer Plus 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/titanworks-seo-enhancer-plus\n"
+"X-Domain: titanworks-seo-enhancer-plus\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: titanworks-seo-enhancer-plus.php:3
+msgid "TitanWorks SEO Enhancer Plus"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: titanworks-seo-enhancer-plus.php:4
+msgid "https://github.com/titanworks/titanworks-seo-enhancer-plus"
+msgstr ""
+
+#. Description of the plugin
+#: titanworks-seo-enhancer-plus.php:5
+msgid "News XML sitemap and NewsArticle structured data built on a modular dataset registry. Works standalone or alongside Rank Math and Yoast SEO."
+msgstr ""
+
+#. Author of the plugin
+#: titanworks-seo-enhancer-plus.php:9
+msgid "TitanWorks"
+msgstr ""
+
+#. Author URI of the plugin
+#: titanworks-seo-enhancer-plus.php:10
+msgid "https://github.com/titanworks"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:56
+#: src/Admin/Settings_Page.php:57
+msgid "SEO Enhancer Plus"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:77
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:87
+#: src/Modules/News/News_Sitemap_Provider.php:74
+msgid "News sitemap"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:88
+msgid "Enable news sitemap"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:89
+msgid "Publication name"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:90
+msgid "Publication language"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:91
+#: src/Admin/Settings_Page.php:233
+msgid "Post types"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:92
+#: src/Admin/Settings_Page.php:250
+msgid "Only these categories"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:93
+#: src/Admin/Settings_Page.php:257
+msgid "Exclude categories"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:95
+msgid "Structured data"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:96
+msgid "NewsArticle JSON-LD"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:104
+msgid "Sorry, you are not allowed to manage these settings."
+msgstr ""
+
+#: src/Admin/Settings_Page.php:126
+msgid "Lists articles published in the last 48 hours (max. 1,000) in the Google News sitemap format. Password-protected, non-public and noindex posts are always excluded."
+msgstr ""
+
+#: src/Admin/Settings_Page.php:132
+msgid "Sitemap URL:"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:137
+msgid "Submit this URL in Google Search Console. It is also listed in robots.txt and, when Rank Math or Yoast SEO is active, in their sitemap index."
+msgstr ""
+
+#. translators: %s: SEO plugin name.
+#: src/Admin/Settings_Page.php:151
+#, php-format
+msgid "%s is active. Its Article schema is upgraded to NewsArticle inside its own graph; no duplicate JSON-LD is printed."
+msgstr ""
+
+#. translators: %s: SEO plugin name.
+#: src/Admin/Settings_Page.php:155
+#, php-format
+msgid "%s is active and manages structured data. NewsArticle output is paused to avoid duplicate graphs."
+msgstr ""
+
+#: src/Admin/Settings_Page.php:158
+msgid "No SEO plugin detected. A standalone NewsArticle JSON-LD block is printed on single articles."
+msgstr ""
+
+#: src/Admin/Settings_Page.php:176
+msgid "Serve the news sitemap"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:183
+msgid "Mark single articles as NewsArticle"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:211
+msgid "Must match the publication name shown in Google News. Leave empty to use the site title."
+msgstr ""
+
+#: src/Admin/Settings_Page.php:224
+msgid "ISO 639 language code, e.g. en, hr, de, zh-cn. Leave empty to derive it from the site language."
+msgstr ""
+
+#: src/Admin/Settings_Page.php:250
+msgid "Leave all unchecked to include every category."
+msgstr ""
+
+#: src/Admin/Settings_Page.php:257
+msgid "Posts in these categories are never listed."
+msgstr ""
+
+#: src/Modules/News/News_Article_Schema_Provider.php:48
+msgid "NewsArticle structured data"
+msgstr ""
+
+#: src/Settings/Settings.php:69
+msgid "TitanWorks SEO Enhancer Plus settings."
+msgstr ""
+
+#: src/Settings/Settings.php:171
+msgid "Select at least one post type for the news sitemap. The default (Posts) was restored."
+msgstr ""

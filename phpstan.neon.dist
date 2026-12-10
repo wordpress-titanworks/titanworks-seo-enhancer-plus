@@ -1,0 +1,13 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+	level: 6
+	treatPhpDocTypesAsCertain: false
+	phpVersion: 80100
+	paths:
+		- titanworks-seo-enhancer-plus.php
+		- uninstall.php
+		- src
+	bootstrapFiles:
+		- tests/phpstan-bootstrap.php

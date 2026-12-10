@@ -1,0 +1,17 @@
+# Tasks (`TASKS.md`)
+
+Status values: `pending` | `in_progress` | `blocked` | `done`
+
+| ID | Deps | Status | Area | Task & Observable Acceptance Criteria |
+| --- | --- | --- | --- | --- |
+| **T01** | — | `done` | Tooling | Git repo, `composer.json` (PHPCS WordPress + PHPCompatibilityWP, PHPStan L6 + `phpstan-wordpress`, PHPUnit 9 + polyfills), `package.json` scripts, `.wp-env.json` (PHP 8.4, latest WP, Plugin Check + Rank Math mapped to canonical slugs), `.gitattributes` export-ignore. |
+| **T02** | T01 | `done` | Core | Bootstrap, PSR-4-style autoloader, `Lifecycle` (flush only on activation/deactivation/flagged settings change), `Plugin` service container, `Provider_Registry` + `Dataset_Provider` / `Sitemap_Provider` / `Schema_Provider` contracts. |
+| **T03** | T02 | `done` | News sitemap | `/news-sitemap.xml` (+ `?twsep_sitemap=news` fallback): 48 h window, ≤1,000 URLs, post type/category filters, excludes password/non-public/noindex (Rank Math, Yoast, per-post meta, filter). Correct headers, versioned transient cache invalidated on post/meta/term/settings changes. |
+| **T04** | T02 | `done` | Schema | `NewsArticle` JSON-LD: upgrades Rank Math `Article` via `rank_math/json_ld`, Yoast via `wpseo_schema_article_type`, standalone graph when no SEO plugin, silent when another SEO plugin is active. |
+| **T05** | T03 | `done` | Integration | robots.txt `Sitemap:` line, Rank Math / Yoast sitemap-index entry; never touches `/sitemap_index.xml` or `/wp-sitemap.xml`. |
+| **T06** | T02 | `done` | Admin | Settings API page (`Settings → SEO Enhancer Plus`), `sanitize_callback`, `manage_options`, accessible fields; `uninstall.php` (multisite-aware). |
+| **T07** | T02 | `done` | Extensibility | `docs/extending.md` with WooCommerce (gated on `class_exists( 'WooCommerce' )`) and LocalBusiness provider examples; no stub code shipped. |
+| **T08** | T03–T06 | `done` | QA | `php -l`, PHPCS, PHPStan, Plugin Check, PHPUnit (34 tests), Playwright + axe (9 tests), empty `debug.log`, live Rank Math check. |
+| **T09** | T08 | `done` | Release | `readme.txt`, `.pot`, `CHANGELOG.md`, release ZIP via `npm run package`. |
+| **T10** | T09 | `pending` | Future | Live Yoast SEO verification in wp-env (currently covered by unit tests of the filter callbacks only). |
+| **T11** | T09 | `pending` | Future | WordPress.org SVN submission (assets/banners/icons, plugin review). |

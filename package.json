@@ -1,0 +1,25 @@
+{
+  "name": "titanworks-seo-enhancer-plus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TitanWorks SEO Enhancer Plus WordPress plugin tooling",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "lint:php": "bash scripts/check-php-syntax.sh",
+    "phpcs": "vendor/bin/phpcs",
+    "phpstan": "vendor/bin/phpstan analyse --no-progress --memory-limit=1G",
+    "check": "npm run lint:php && npm run phpcs && npm run phpstan",
+    "env:start": "wp-env start",
+    "env:stop": "wp-env stop",
+    "test:php": "wp-env run tests-cli --env-cwd=wp-content/plugins/titanworks-seo-enhancer-plus vendor/bin/phpunit",
+    "test:e2e": "playwright test",
+    "plugin-check": "bash scripts/plugin-check.sh",
+    "pot": "wp-env run cli wp i18n make-pot wp-content/plugins/titanworks-seo-enhancer-plus wp-content/plugins/titanworks-seo-enhancer-plus/languages/titanworks-seo-enhancer-plus.pot --exclude=node_modules,vendor,tests,scripts,docs,releases",
+    "package": "bash scripts/package-release.sh"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.51.1",
+    "@wordpress/env": "12.2.0"
+  }
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Local test fixture modelled on https://www.google.com/schemas/sitemap-news/0.9/sitemap-news.xsd and the Google News sitemap documentation. -->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.google.com/schemas/sitemap-news/0.9"
+	xmlns="http://www.google.com/schemas/sitemap-news/0.9"
+	elementFormDefault="qualified">
+	<xsd:element name="news">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="publication">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="name">
+								<xsd:simpleType>
+									<xsd:restriction base="xsd:string"><xsd:minLength value="1"/></xsd:restriction>
+								</xsd:simpleType>
+							</xsd:element>
+							<xsd:element name="language">
+								<xsd:simpleType>
+									<xsd:restriction base="xsd:string">
+										<xsd:pattern value="([a-z]{2,3})|zh-cn|zh-tw"/>
+									</xsd:restriction>
+								</xsd:simpleType>
+							</xsd:element>
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:element name="publication_date">
+					<xsd:simpleType>
+						<xsd:union memberTypes="xsd:date xsd:dateTime"/>
+					</xsd:simpleType>
+				</xsd:element>
+				<xsd:element name="title">
+					<xsd:simpleType>
+						<xsd:restriction base="xsd:string"><xsd:minLength value="1"/></xsd:restriction>
+					</xsd:simpleType>
+				</xsd:element>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>
