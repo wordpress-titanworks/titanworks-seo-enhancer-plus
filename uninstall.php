@@ -18,6 +18,7 @@ function twsep_uninstall_site(): void {
 	delete_option( 'twsep_settings' );
 	delete_option( 'twsep_cache_version' );
 	delete_option( 'twsep_flush_rewrite' );
+	delete_option( 'twsep_version' );
 	delete_post_meta_by_key( '_twsep_news_exclude' );
 
 	// Sitemap transients use hashed keys, so remove them by prefix.

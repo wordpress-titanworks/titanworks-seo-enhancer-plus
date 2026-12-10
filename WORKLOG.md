@@ -22,3 +22,11 @@ Append-only chronological engineering log.
   - `debug.log` (cli + tests-cli): empty; logging verified active with a probe line (then removed).
   - `npm run pot`: 27 source strings + header.
 - **Next Action:** T10 (live Yoast check), T11 (WordPress.org submission).
+
+## 2026-12-10 — T12 (review fixes, 1.0.1)
+
+- Reproduced the 404 with Rank Math active before fixing. The 1.0.0 live check missed it because rewrites were flushed by hand.
+- Decision: `NewsArticle` follows the editorial exclusions (meta, categories, noindex) but not the 48 h window or the sitemap-only filters.
+- Used a classic meta box (works in both editors, any post type, no JS build).
+- `releases/` is tracked in git on purpose (maintainer's choice); keep old ZIPs. Build order: commit source, `npm run package`, commit the ZIP.
+- Results: `php -l` PASS (29 files), PHPCS PASS, PHPStan L6 PASS, PHPUnit 41/41, Playwright 11/11, Plugin Check no errors, `debug.log` none. The activation E2E test returns 404 with the fix removed.

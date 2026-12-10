@@ -4,7 +4,7 @@ Tags: news sitemap, google news, structured data, schema, newsarticle
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,14 +67,27 @@ Go to **Settings → Permalinks** and click **Save Changes** to refresh rewrite 
 
 = How do I exclude a single post? =
 
-Set the `_twsep_news_exclude` post meta to true (it is available in the REST API), mark the post noindex in your SEO plugin, or use the `twsep_news_sitemap_exclude_post` filter.
+Tick "Exclude from news sitemap and NewsArticle markup" in the Google News box in the editor sidebar. You can also set the `_twsep_news_exclude` post meta (available in the REST API), mark the post noindex in your SEO plugin, or use the `twsep_news_sitemap_exclude_post` filter (sitemap only).
+
+= Do exclusions affect the NewsArticle markup too? =
+
+Yes. The editor checkbox, noindex and the category include/exclude settings apply to both. The 48-hour window only applies to the sitemap, and the `twsep_news_sitemap_*` filters do not change the markup. With Rank Math or Yoast SEO, an excluded post keeps their own Article markup.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fix: the news sitemap returned 404 right after activation when Rank Math was active.
+* Fix: posts without a named author no longer output an empty author name.
+* Fix: posts excluded from news (checkbox or category filters) no longer get NewsArticle markup.
+* New: "Google News" editor box to exclude a single post.
 
 = 1.0.0 =
 * Initial release: news sitemap, NewsArticle JSON-LD with Rank Math and Yoast SEO integration, and a modular dataset provider registry.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Fixes a 404 on the news sitemap after activation with Rank Math.
 
 = 1.0.0 =
 Initial release.

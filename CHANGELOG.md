@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The WordPress.org changelog lives in `readme.txt`.
 
+## 1.0.1 — 2026-12-10
+
+### Fixed
+- `/news-sitemap.xml` returned 404 after activation with Rank Math active: `Router::prepend_rules()` is now hooked during activation, and a version change triggers one rewrite flush on `admin_init` (updates skip the activation hook).
+- Authorless posts use the publisher Organization as `author` instead of an empty Person name.
+- `NewsArticle` output follows `_twsep_news_exclude` and the category filters.
+- `/releases` is excluded from `git archive`.
+
+### Added
+- "Google News" editor meta box for `_twsep_news_exclude`.
+
 ## 1.0.0 — 2026-12-10
 
 ### Added

@@ -120,4 +120,24 @@ final class News_Query {
 		 */
 		return (array) apply_filters( 'twsep_news_sitemap_query_args', $args );
 	}
+
+	/**
+	 * Whether a post passes the include/exclude category settings.
+	 *
+	 * Mirrors `category__in` / `category__not_in`: only directly assigned categories count.
+	 *
+	 * @param \WP_Post $post Post.
+	 */
+	public function allows_categories( \WP_Post $post ): bool {
+		$include = array_map( 'intval', (array) $this->settings->get( 'news_include_categories' ) );
+		$exclude = array_map( 'intval', (array) $this->settings->get( 'news_exclude_categories' ) );
+		if ( array() === $include && array() === $exclude ) {
+			return true;
+		}
+		$assigned = array_map( 'intval', wp_get_post_categories( $post->ID ) );
+		if ( array() !== $include && array() === array_intersect( $include, $assigned ) ) {
+			return false;
+		}
+		return array() === array_intersect( $exclude, $assigned );
+	}
 }

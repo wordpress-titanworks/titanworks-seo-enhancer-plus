@@ -7,6 +7,7 @@
 
 namespace TitanWorks\SeoEnhancerPlus;
 
+use TitanWorks\SeoEnhancerPlus\Admin\Exclude_Meta_Box;
 use TitanWorks\SeoEnhancerPlus\Admin\Settings_Page;
 use TitanWorks\SeoEnhancerPlus\Compat\Seo_Plugin_Detector;
 use TitanWorks\SeoEnhancerPlus\Modules\News\News_Article_Schema_Provider;
@@ -117,6 +118,7 @@ final class Plugin {
 
 		if ( is_admin() ) {
 			( new Settings_Page( $this->settings, $this->detector ) )->register_hooks();
+			( new Exclude_Meta_Box( $this->settings ) )->register_hooks();
 		}
 	}
 

@@ -24,15 +24,24 @@ final class Lifecycle {
 	public const FLUSH_FLAG = 'twsep_flush_rewrite';
 
 	/**
+	 * Option storing the version whose rewrite rules were last flushed.
+	 */
+	public const VERSION_OPTION = 'twsep_version';
+
+	/**
 	 * Activation: register rewrite rules for enabled sitemaps, then flush once.
 	 */
 	public static function activate(): void {
 		if ( false === get_option( Settings::OPTION ) ) {
 			add_option( Settings::OPTION, Settings::defaults() );
 		}
-		Plugin::instance()->router()->add_rewrite_rules();
+		// `init` ran before this plugin was loaded, so the router's own hooks are not registered yet.
+		$router = Plugin::instance()->router();
+		$router->add_rewrite_rules();
+		add_filter( 'rewrite_rules_array', array( $router, 'prepend_rules' ), 999 );
 		flush_rewrite_rules( false );
 		delete_option( self::FLUSH_FLAG );
+		update_option( self::VERSION_OPTION, TWSEP_VERSION );
 	}
 
 	/**
@@ -45,11 +54,12 @@ final class Lifecycle {
 	}
 
 	/**
-	 * Flush once if a settings change requested it.
+	 * Flush once if a settings change or a plugin update (which skips the activation hook) requires it.
 	 */
 	public static function maybe_flush(): void {
-		if ( get_option( self::FLUSH_FLAG ) ) {
+		if ( get_option( self::FLUSH_FLAG ) || TWSEP_VERSION !== get_option( self::VERSION_OPTION ) ) {
 			delete_option( self::FLUSH_FLAG );
+			update_option( self::VERSION_OPTION, TWSEP_VERSION );
 			flush_rewrite_rules( false );
 		}
 	}

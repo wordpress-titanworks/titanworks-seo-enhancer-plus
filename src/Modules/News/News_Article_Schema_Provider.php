@@ -64,6 +64,9 @@ final class News_Article_Schema_Provider implements Schema_Provider {
 
 	/**
 	 * Current post when it qualifies.
+	 *
+	 * Editorial exclusions (per-post meta and category filters) apply here as well as in the sitemap.
+	 * The sitemap's 48-hour window does not: an older article is still a NewsArticle.
 	 */
 	private function current_post(): ?\WP_Post {
 		$types = (array) $this->settings->get( 'news_post_types' );
@@ -75,6 +78,9 @@ final class News_Article_Schema_Provider implements Schema_Provider {
 			return null;
 		}
 		if ( $this->detector->is_noindex( $post->ID ) ) {
+			return null;
+		}
+		if ( get_post_meta( $post->ID, News_Sitemap_Provider::EXCLUDE_META, true ) || ! ( new News_Query( $this->settings ) )->allows_categories( $post ) ) {
 			return null;
 		}
 		return $post;
@@ -146,21 +152,26 @@ final class News_Article_Schema_Provider implements Schema_Provider {
 	}
 
 	/**
-	 * Author entity.
+	 * Author entity. Falls back to the publishing organization when there is no named author.
 	 *
 	 * @param \WP_Post $post Post.
 	 * @return array<string, string>
 	 */
 	private function author( \WP_Post $post ): array {
 		$author_id = (int) $post->post_author;
-		$author    = array(
-			'@type' => 'Person',
-			'name'  => (string) get_the_author_meta( 'display_name', $author_id ),
-		);
-		if ( $author_id > 0 ) {
-			$author['url'] = get_author_posts_url( $author_id );
+		$name      = $author_id > 0 ? trim( (string) get_the_author_meta( 'display_name', $author_id ) ) : '';
+		if ( '' === $name ) {
+			return array(
+				'@type' => 'Organization',
+				'name'  => $this->settings->publication_name(),
+				'url'   => home_url( '/' ),
+			);
 		}
-		return $author;
+		return array(
+			'@type' => 'Person',
+			'name'  => $name,
+			'url'   => get_author_posts_url( $author_id ),
+		);
 	}
 
 	/**

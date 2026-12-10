@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T20:16:07+00:00\n"
-"Project-Id-Version: TitanWorks SEO Enhancer Plus 1.0.0\n"
+"POT-Creation-Date: 2026-12-10T20:36:15+00:00\n"
+"Project-Id-Version: TitanWorks SEO Enhancer Plus 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/titanworks-seo-enhancer-plus\n"
 "X-Domain: titanworks-seo-enhancer-plus\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -37,6 +37,14 @@ msgstr ""
 #. Author URI of the plugin
 #: titanworks-seo-enhancer-plus.php:10
 msgid "https://github.com/titanworks"
+msgstr ""
+
+#: src/Admin/Exclude_Meta_Box.php:50
+msgid "Google News"
+msgstr ""
+
+#: src/Admin/Exclude_Meta_Box.php:64
+msgid "Exclude from news sitemap and NewsArticle markup"
 msgstr ""
 
 #: src/Admin/Settings_Page.php:56

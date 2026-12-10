@@ -15,3 +15,4 @@ Status values: `pending` | `in_progress` | `blocked` | `done`
 | **T09** | T08 | `done` | Release | `readme.txt`, `.pot`, `CHANGELOG.md`, release ZIP via `npm run package`. |
 | **T10** | T09 | `pending` | Future | Live Yoast SEO verification in wp-env (currently covered by unit tests of the filter callbacks only). |
 | **T11** | T09 | `pending` | Future | WordPress.org SVN submission (assets/banners/icons, plugin review). |
+| **T12** | T09 | `done` | Review fixes (1.0.1) | Sitemap 200 right after activation with Rank Math; one-time flush on update; valid `author`; editor exclusion box; schema follows news exclusions; `/releases export-ignore`. |
