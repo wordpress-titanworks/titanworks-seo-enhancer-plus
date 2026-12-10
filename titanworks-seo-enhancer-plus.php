@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       TitanWorks SEO Enhancer Plus
- * Plugin URI:        https://github.com/titanworks/titanworks-seo-enhancer-plus
+ * Plugin URI:        https://github.com/administrakt0r/titanworks-seo-enhancer-plus
  * Description:       News XML sitemap and NewsArticle structured data built on a modular dataset registry. Works standalone or alongside Rank Math and Yoast SEO.
  * Version:           1.0.1
  * Requires at least: 6.7
  * Requires PHP:      8.1
  * Author:            TitanWorks
- * Author URI:        https://github.com/titanworks
+ * Author URI:        https://profiles.wordpress.org/titanworks/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       titanworks-seo-enhancer-plus
