@@ -1,0 +1,14 @@
+# Shared maintenance protocol
+
+Read `AGENTS.md`, this protocol, the selected agent prompt, `TASKS.md`, recent `WORKLOG.md`, and Git status/diff. `AGENTS.md` supplies the slug, architecture, minimum versions, and commands. Do not copy theme-specific paths or assumptions from another repository.
+
+1. **Orient.** Inspect the current tree and relevant code. Preserve unrelated edits, including untracked files. If an existing edit overlaps your intended file, inspect it and avoid overwriting it; stop only when the conflict cannot be resolved safely.
+2. **Baseline.** Run the checks needed to judge your scope. A missing Docker daemon, plugin, browser, or remote service is `blocked`, never `passed`. Record actual versions and results. Do not run broad, expensive suites for a docs-only change.
+3. **Choose work.** Check open `TASKS.md` rows first. Add a new `T` row with the next unused numeric ID for a reproducible finding absent from the table. Use `pending`, `in_progress`, `blocked`, or `done`; never erase historical rows or reuse IDs.
+4. **Prove it.** Record the trigger, observed result, affected file/line or command output, and expected behavior. For a bug fix, write a failing regression test first when a suitable harness exists. Do not call a speculative risk a reproduced defect.
+5. **Fix.** Make small, coherent, verifiable changes within the agent's scope. Keep provider-based architecture and public extension hooks intact. Do not weaken assertions, disable lint rules, add blanket ignores, or silently change saved settings or public XML/schema contracts. A narrowly documented third-party-hook PHPCS exception already approved in the codebase is not a general waiver.
+6. **Verify.** Run `npm run check` for PHP changes and focused PHPUnit/Playwright checks for behavior changes; expand to the matrix when the change affects compatibility. Run Plugin Check on a built ZIP for packaging changes. Record blocked checks explicitly. Never infer success from an earlier run after code changes.
+7. **Log.** Update affected `TASKS.md` rows and append a dated `WORKLOG.md` entry with evidence and exact check results. Update `CHANGELOG.md` only for user-visible changes; keep `docs/extending.md` synchronized with hook changes. Do not place credentials or private content in logs.
+8. **Report.** Give fixes, findings left open (T IDs), actual checks, blocked checks, and the next useful prompt. If no safe fix is found, report evidence without inventing work.
+
+Maintenance prompts may make and commit verified local fixes in small slices. They never push, merge, tag, release, submit to WordPress.org, access production, alter server configuration, or run plain `wp plugin uninstall/delete` against the bind-mounted wp-env plugin. Do not edit `AGENTARDS/` during a maintenance run unless the owner explicitly asks to curate these prompts.

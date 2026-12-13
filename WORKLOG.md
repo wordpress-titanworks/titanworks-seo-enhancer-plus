@@ -61,3 +61,9 @@ Append-only chronological engineering log.
 - Deployment has not been attempted because SSH authentication is unavailable in the current shell: there is no SSH key or agent, and a non-interactive connection to the supplied host/user was rejected. The prior password value is no longer available after context compaction. No production files or settings were changed.
 - Public unauthenticated checks returned 403 for the homepage and sitemap endpoints and 200 for `robots.txt`; these do not substitute for the requested authenticated production verification. Need SSH access restored to back up, install, purge LiteSpeed, verify, and roll back if needed.
 - GitHub reported 11 Dependabot alerts in development-only npm dependencies (`@wordpress/env` and transitive tooling). Those packages are not shipped in the 37-file plugin ZIP. No production PHP dependency is included in the alert list.
+
+## 2026-12-13 — T16 (plugin maintenance AGENTARDS)
+
+- Adapted the theme's maintenance-agent pattern to this plugin: shared protocol/template, copy/paste index, and focused prompts for sitemap integrity, SEO compatibility, cache freshness, security, admin accessibility, i18n, tests, dependencies, directory readiness, custodian work, documentation and orchestration.
+- Prompts use this repository's `AGENTS.md`, `TASKS.md`, `WORKLOG.md`, provider contracts and commands. Theme-only visual/design assumptions were removed. Added `/AGENTARDS export-ignore` so the prompts stay out of submission ZIPs.
+- Checked 15 prompt files, the copy/paste commands, and all relative Markdown links. No plugin runtime source changed; PHP/Playwright tests were not rerun for this docs-only change.

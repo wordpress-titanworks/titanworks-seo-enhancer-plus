@@ -29,3 +29,4 @@ npm run package        # releases/<slug>-<version>.zip via git archive
 E2E uninstall test uses `wp plugin uninstall --skip-delete`: the plugin dir is a bind mount of this repo — never run a plain `wp plugin delete/uninstall` inside wp-env.
 
 Track work in `TASKS.md`, log sessions in `WORKLOG.md`.
+Reusable, plugin-specific maintenance prompts are in `AGENTARDS/README.md`; they are excluded from release ZIPs.
