@@ -32,6 +32,30 @@ test.describe.serial( 'with Rank Math active', () => {
 		expect( await res.text() ).toContain( 'E2E Rank Math story' );
 	} );
 
+	test( 'sitemap_index.xml lists the news sitemap right after activation', async ( { request } ) => {
+		wp( 'plugin', 'deactivate', SLUG );
+		const before = await ( await request.get( '/sitemap_index.xml' ) ).text();
+		expect( before ).not.toContain( 'news-sitemap.xml' );
+		wp( 'plugin', 'activate', SLUG );
+		const after = await request.get( '/sitemap_index.xml' );
+		expect( after.status() ).toBe( 200 );
+		expect( await after.text() ).toContain( 'news-sitemap.xml' );
+	} );
+
+	test( 'Rank Math post type noindex hides posts from the news sitemap', async ( { request } ) => {
+		const original = wp( 'option', 'get', 'rank-math-options-titles', '--format=json' );
+		const titles = JSON.parse( original );
+		wp( 'option', 'update', 'rank-math-options-titles', JSON.stringify( { ...titles, pt_post_custom_robots: 'on', pt_post_robots: [ 'noindex' ] } ), '--format=json' );
+		try {
+			expect( await ( await request.get( '/news-sitemap.xml' ) ).text() ).not.toContain( 'E2E Rank Math story' );
+			wp( 'post', 'meta', 'update', postId, 'rank_math_robots', '["index"]', '--format=json' );
+			expect( await ( await request.get( '/news-sitemap.xml' ) ).text() ).toContain( 'E2E Rank Math story' );
+		} finally {
+			wp( 'post', 'meta', 'delete', postId, 'rank_math_robots' );
+			wp( 'option', 'update', 'rank-math-options-titles', original, '--format=json' );
+		}
+	} );
+
 	test( 'editor checkbox excludes a post from the sitemap', async ( { page, request } ) => {
 		await login( page );
 		await page.goto( `/wp-admin/post.php?post=${ postId }&action=edit` );

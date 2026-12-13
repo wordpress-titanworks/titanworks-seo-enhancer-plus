@@ -1,6 +1,6 @@
 {
   "core": null,
-  "phpVersion": "8.4",
+  "phpVersion": "8.6",
   "plugins": [
     "."
   ],
@@ -17,6 +17,8 @@
   "testsPort": 8899,
   "mappings": {
     "wp-content/plugins/plugin-check": "https://downloads.wordpress.org/plugin/plugin-check.latest-stable.zip",
-    "wp-content/plugins/seo-by-rank-math": "https://downloads.wordpress.org/plugin/seo-by-rank-math.latest-stable.zip"
+    "wp-content/plugins/seo-by-rank-math": "https://downloads.wordpress.org/plugin/seo-by-rank-math.latest-stable.zip",
+    "wp-content/plugins/wordpress-seo": "https://downloads.wordpress.org/plugin/wordpress-seo.latest-stable.zip",
+    "wp-content/plugins/litespeed-cache": "https://downloads.wordpress.org/plugin/litespeed-cache.latest-stable.zip"
   }
 }

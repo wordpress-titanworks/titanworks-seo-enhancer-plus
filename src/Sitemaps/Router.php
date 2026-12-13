@@ -42,6 +42,7 @@ final class Router {
 	public function register_hooks(): void {
 		$this->add_rewrite_rules();
 		add_filter( 'query_vars', array( $this, 'query_vars' ) );
+		add_filter( 'request', array( $this, 'map_sitemap_request' ), 0 );
 		add_filter( 'rewrite_rules_array', array( $this, 'prepend_rules' ), 999 );
 		add_filter( 'redirect_canonical', array( $this, 'redirect_canonical' ) );
 		add_action( 'template_redirect', array( $this, 'maybe_render' ), 0 );
@@ -89,6 +90,13 @@ final class Router {
 	}
 
 	/**
+	 * Re-enable our rules (activation after a deactivation in the same request).
+	 */
+	public function restore_rewrite_rules(): void {
+		$this->suppressed = false;
+	}
+
+	/**
 	 * Ensure our exact-match rules win over SEO plugins' generic `([^/]+?)-sitemap.xml` rules.
 	 *
 	 * @param array<string, string> $rules Generated rules.
@@ -110,6 +118,39 @@ final class Router {
 		$vars   = is_array( $vars ) ? $vars : array();
 		$vars[] = self::QUERY_VAR;
 		return $vars;
+	}
+
+	/**
+	 * Prefer our sitemap route when an SEO plugin's generic sitemap rule matched first.
+	 *
+	 * @param array<string, mixed> $query_vars Parsed request variables.
+	 * @param \WP|null             $request    Optional request, used for tests.
+	 * @return array<string, mixed>
+	 */
+	public function map_sitemap_request( $query_vars, ?\WP $request = null ): array {
+		$query_vars = is_array( $query_vars ) ? $query_vars : array();
+		if ( null === $request ) {
+			global $wp;
+			$request = $wp instanceof \WP ? $wp : null;
+		}
+		if ( null === $request ) {
+			return $query_vars;
+		}
+		$request_path = trim( (string) $request->request, '/' );
+
+		if ( ! preg_match( '/^([a-z0-9-]+)-sitemap\.xml$/', $request_path, $matches ) ) {
+			return $query_vars;
+		}
+
+		$slug = $matches[1];
+		if ( ! isset( $this->registry->active_sitemaps()[ $slug ] ) ) {
+			return $query_vars;
+		}
+
+		$query_vars[ self::QUERY_VAR ] = $slug;
+		unset( $query_vars['sitemap'], $query_vars['sitemap_n'] );
+
+		return $query_vars;
 	}
 
 	/**
@@ -150,6 +191,7 @@ final class Router {
 			$wp_query->set_404();
 			status_header( 404 );
 			nocache_headers();
+			Page_Cache::apply_nocache();
 			return;
 		}
 
@@ -158,7 +200,8 @@ final class Router {
 		status_header( 200 );
 		header( 'Content-Type: application/xml; charset=UTF-8' );
 		header( 'X-Robots-Tag: noindex, follow', true );
-		header( 'Cache-Control: public, max-age=300' );
+		Page_Cache::apply();
+		Page_Cache::send_headers();
 
 		// XML is fully escaped by Xml_Renderer.
 		echo $xml; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

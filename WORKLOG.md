@@ -30,3 +30,26 @@ Append-only chronological engineering log.
 - Used a classic meta box (works in both editors, any post type, no JS build).
 - `releases/` is tracked in git on purpose (maintainer's choice); keep old ZIPs. Build order: commit source, `npm run package`, commit the ZIP.
 - Results: `php -l` PASS (29 files), PHPCS PASS, PHPStan L6 PASS, PHPUnit 41/41, Playwright 11/11, Plugin Check no errors, `debug.log` none. The activation E2E test returns 404 with the fix removed.
+
+## 2026-12-13 — T13–T15 (1.0.2 fixes and release verification)
+
+- **Changes:** Added a 300-second maximum sitemap page-cache TTL with standard/LiteSpeed response headers, LiteSpeed TTL/nocache hooks, WP Rocket URI exclusion, and WP Super Cache `DONOTCACHEPAGE`. Added Rank Math/Yoast sitemap-index cache clearing and LiteSpeed URL purges on activation, deactivation, version updates, and sitemap-affecting settings changes. Sitemap exclusions now honor `blog_public`, Rank Math global/post-type defaults, Yoast post-type defaults, and explicit per-post index/noindex. Added request-variable mapping for SEO plugins whose generic sitemap rewrites take precedence, provider-aware purge coverage, and regression tests. Updated extending documentation, readme, changelog, and the export-ignore list.
+- **Checks:** `npm run check` PASS (PHP syntax, PHPCS, PHPStan L6); `npm run test:php` PASS (61 tests, 158 assertions); PHP 8.5.13 / WordPress 7.2 `npm run test:e2e` PASS (13/13); PHP 8.1.34 / WordPress 6.7.2 PHPUnit PASS (61/158) and E2E PASS (13/13); Plugin Check PASS (“No errors found”); WordPress.org Readme Validator returned no warnings (optional note: no Screenshots section).
+- **Live integration:** On PHP 8.5.13 / WordPress 7.2 with Yoast SEO 29.0 and LiteSpeed Cache 7.9.5 active, `/news-sitemap.xml` returned 200 with 300-second cache headers and `sitemap_index.xml` listed the news sitemap. Earlier live Yoast checks confirmed post-type noindex and per-post index precedence.
+- **Review:** Searched plugin source for remote-request and dynamic-code execution patterns; none were found. Reviewed cache, router, noindex, lifecycle, escaping, uninstall guards, and the documented provider hooks. Plugin Check reported no errors.
+- **Blocked:** The requested PHP 8.1.34 / WordPress 6.7.2 Yoast + LiteSpeed combination was not completed. Its generated wp-env build stalled before containers became available. T14 is blocked; therefore no GitHub release or production deployment was performed. The prior SSH check also reported that host alias `priroda` did not resolve.
+
+### Resumed verification — 2026-12-13
+
+- Restored local Docker and verified production SSH authentication; no production mutation yet. Temporary local nftables rules scoped to wp-env bridges and docker0 permit test/build traffic; persistent firewall configuration is unchanged.
+- Refreshed official directory/readme/Plugin Check and LiteSpeed API documentation. WordPress version API reports 7.2; PHP release API reports 8.6.0, now the latest-version target.
+- Added two rendered-XML-cache tests first: both failed against the 600-second default and unbounded TTL filter (`/tmp/twsep-cache-red.log`). Fixed the default and maximum to 300 seconds; documented the filter. PHPUnit now passes 63 tests / 163 assertions on PHP 8.5.13 and PHP 8.6.0 with WordPress 7.2. `npm run check` passes.
+- Added six browser compatibility combinations (standalone/Rank Math/Yoast, each without/with LiteSpeed), including index cache activation and Yoast noindex/explicit-index checks. Expanded wp-env mappings and deterministic inactive-plugin baseline. Matrix and final ZIP Plugin Check remain in progress.
+
+### Compatibility matrix completion — 2026-12-13
+
+- PHP 8.6.0 / WordPress 7.2: 63 PHPUnit tests and 19/19 Playwright tests passed. Current Rank Math, Yoast, and LiteSpeed combinations passed; the official Plugin Check command completed with “No errors found.”
+- PHP 8.1.34 / WordPress 6.7.2: 63 PHPUnit tests and 19/19 Playwright tests passed. Rank Math and LiteSpeed were tested, and Yoast 25.9 passed with LiteSpeed off and on. The latest Yoast release cannot activate on WP 6.7 because its declared minimum is WP 7.0; latest Yoast was verified in the WP 7.2 matrix.
+- The first PHP 8.1 / WP 6.7 E2E attempt with current Yoast failed because WordPress correctly refused to activate that unsupported version. Re-running with Yoast 25.9 passed; no plugin code change was needed.
+- `npm run check` and `npm run pot` passed after the matrix test additions. Both observed cache TTL regression tests had failed before the 300-second rendered-cache cap was implemented.
+- Production SSH connectivity is available, and the `titanworks` WordPress.org contributor identity was confirmed. Final ZIP Plugin Check, commit/push, GitHub release, production backup/deploy, and production verification remain to be completed.

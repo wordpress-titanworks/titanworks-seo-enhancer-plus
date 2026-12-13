@@ -37,11 +37,13 @@ final class Lifecycle {
 		}
 		// `init` ran before this plugin was loaded, so the router's own hooks are not registered yet.
 		$router = Plugin::instance()->router();
+		$router->restore_rewrite_rules();
 		$router->add_rewrite_rules();
 		add_filter( 'rewrite_rules_array', array( $router, 'prepend_rules' ), 999 );
 		flush_rewrite_rules( false );
 		delete_option( self::FLUSH_FLAG );
 		update_option( self::VERSION_OPTION, TWSEP_VERSION );
+		Compat\Seo_Index_Cache::clear();
 	}
 
 	/**
@@ -51,6 +53,7 @@ final class Lifecycle {
 		Plugin::instance()->router()->remove_rewrite_rules();
 		flush_rewrite_rules( false );
 		Sitemaps\Cache::bump();
+		Compat\Seo_Index_Cache::clear();
 	}
 
 	/**
@@ -61,6 +64,7 @@ final class Lifecycle {
 			delete_option( self::FLUSH_FLAG );
 			update_option( self::VERSION_OPTION, TWSEP_VERSION );
 			flush_rewrite_rules( false );
+			Compat\Seo_Index_Cache::clear();
 		}
 	}
 }

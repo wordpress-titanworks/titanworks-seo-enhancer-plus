@@ -15,7 +15,7 @@ export async function login( page, user = 'admin', pass = 'password' ) {
 	await page.goto( '/wp-login.php' );
 	await page.fill( '#user_login', user );
 	await page.fill( '#user_pass', pass );
-	await Promise.all( [ page.waitForNavigation(), page.click( '#wp-submit' ) ] );
+	await Promise.all( [ page.waitForURL( /\/wp-admin\//, { waitUntil: 'domcontentloaded' } ), page.click( '#wp-submit' ) ] );
 }
 
 /** Parse XML in the browser and return root info + parser errors. */

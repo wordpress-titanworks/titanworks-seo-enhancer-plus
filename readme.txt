@@ -4,7 +4,7 @@ Tags: news sitemap, google news, structured data, schema, newsarticle
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,12 @@ Yes. The editor checkbox, noindex and the category include/exclude settings appl
 
 == Changelog ==
 
+= 1.0.2 =
+* Cap the internal rendered XML cache at five minutes, including filtered lifetimes.
+* Fix: the news sitemap is cached for at most 5 minutes by page caches (LiteSpeed Cache, WP Rocket and standard HTTP caches), so it no longer goes stale.
+* Fix: Rank Math and Yoast SEO sitemap index caches are cleared on activation, deactivation, update and relevant setting changes, so the news sitemap shows up in sitemap_index.xml right away.
+* Fix: posts hidden from search by a Rank Math or Yoast SEO post type or site-wide noindex setting, or by "Discourage search engines", are left out of the news sitemap. A per-post "index" setting still wins.
+
 = 1.0.1 =
 * Fix: the news sitemap returned 404 right after activation when Rank Math was active.
 * Fix: posts without a named author no longer output an empty author name.
@@ -85,6 +91,9 @@ Yes. The editor checkbox, noindex and the category include/exclude settings appl
 * Initial release: news sitemap, NewsArticle JSON-LD with Rank Math and Yoast SEO integration, and a modular dataset provider registry.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Fixes stale news sitemaps under page caching, refreshes the Rank Math/Yoast sitemap index, and respects SEO plugin noindex settings.
 
 = 1.0.1 =
 Fixes a 404 on the news sitemap after activation with Rank Math.

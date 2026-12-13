@@ -27,6 +27,25 @@ class CacheTest extends Test_Case {
 		$this->assertNotNull( Cache::get( 'news' ) );
 	}
 
+	public function test_rendered_xml_cache_expires_within_five_minutes(): void {
+		$before = time();
+		Cache::set( 'news', '<xml />' );
+		$timeout = (int) get_option( '_transient_timeout_' . Cache::key( 'news' ) );
+		$this->assertGreaterThan( $before, $timeout );
+		$this->assertLessThanOrEqual( time() + 300, $timeout );
+	}
+
+	public function test_rendered_xml_cache_filter_cannot_extend_freshness_limit(): void {
+		$filter = static fn () => 604800;
+		add_filter( 'twsep_sitemap_cache_ttl', $filter );
+		try {
+			Cache::set( 'news', '<xml />' );
+			$this->assertLessThanOrEqual( time() + 300, (int) get_option( '_transient_timeout_' . Cache::key( 'news' ) ) );
+		} finally {
+			remove_filter( 'twsep_sitemap_cache_ttl', $filter );
+		}
+	}
+
 	public function test_publish_invalidates(): void {
 		$this->assertStringNotContainsString( '<url>', $this->xml() );
 		$id = $this->post_aged( 60, array( 'post_title' => 'Fresh story' ) );

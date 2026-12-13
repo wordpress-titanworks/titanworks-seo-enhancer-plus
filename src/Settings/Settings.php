@@ -234,5 +234,21 @@ final class Settings {
 			update_option( Lifecycle::FLUSH_FLAG, 1, false );
 		}
 		\TitanWorks\SeoEnhancerPlus\Sitemaps\Cache::bump();
+		if ( self::sitemap_values( $old_value ) !== self::sitemap_values( $new_value ) ) {
+			\TitanWorks\SeoEnhancerPlus\Compat\Seo_Index_Cache::clear();
+		}
+	}
+
+	/**
+	 * Settings that change sitemap output or its listing in third-party indexes.
+	 *
+	 * @param mixed $value Option value.
+	 * @return array<string, mixed>
+	 */
+	private static function sitemap_values( $value ): array {
+		$value = array_merge( self::defaults(), is_array( $value ) ? $value : array() );
+		unset( $value['news_article_schema_enabled'] );
+		ksort( $value );
+		return $value;
 	}
 }

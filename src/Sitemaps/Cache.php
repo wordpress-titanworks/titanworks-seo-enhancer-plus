@@ -33,6 +33,11 @@ final class Cache {
 		add_action( 'set_object_terms', array( self::class, 'bump' ) );
 		add_action( 'update_option_blogname', array( self::class, 'bump' ) );
 		add_action( 'update_option_WPLANG', array( self::class, 'bump' ) );
+		foreach ( array( 'blog_public', 'rank-math-options-titles', 'wpseo_titles' ) as $option ) {
+			add_action( 'update_option_' . $option, array( self::class, 'bump' ) );
+			add_action( 'add_option_' . $option, array( self::class, 'bump' ) );
+			add_action( 'delete_option_' . $option, array( self::class, 'bump' ) );
+		}
 	}
 
 	/**
@@ -53,12 +58,12 @@ final class Cache {
 	 */
 	public static function set( string $slug, string $xml ): void {
 		/**
-		 * Filter sitemap cache lifetime in seconds. The 48-hour news window moves continuously, so keep this short.
+		 * Filter sitemap cache lifetime in seconds, capped at 300 because publication windows move continuously.
 		 *
 		 * @param int    $ttl  Seconds.
 		 * @param string $slug Sitemap slug.
 		 */
-		$ttl = (int) apply_filters( 'twsep_sitemap_cache_ttl', 10 * MINUTE_IN_SECONDS, $slug );
+		$ttl = min( 300, (int) apply_filters( 'twsep_sitemap_cache_ttl', 5 * MINUTE_IN_SECONDS, $slug ) );
 		if ( $ttl > 0 ) {
 			set_transient( self::key( $slug ), $xml, $ttl );
 		}

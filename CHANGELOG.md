@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The WordPress.org changelog lives in `readme.txt`.
 
+## 1.0.2 — 2026-12-13
+
+### Fixed
+- Rendered XML transients now default to and are capped at 300 seconds; TTL filters cannot extend the freshness limit.
+- Page caches kept `/news-sitemap.xml` for days (LiteSpeed sent `max-age=604800`). New `Page_Cache` caps the lifetime at 300 s: `Cache-Control` with `s-maxage`, `X-LiteSpeed-Cache-Control`, the `litespeed_control_set_ttl` / `litespeed_control_set_nocache` actions, a WP Rocket `rocket_cache_reject_uri` exclusion, and `DONOTCACHEPAGE` for WP Super Cache. Filter: `twsep_page_cache_ttl`.
+- Rank Math's cached `sitemap_index.xml` did not list the news sitemap after activation. New `Seo_Index_Cache::clear()` invalidates the Rank Math and Yoast sitemap caches and purges the index URLs in LiteSpeed on activation, deactivation, version update and sitemap-affecting setting changes. Action: `twsep_seo_index_cache_cleared`.
+- Rank Math / Yoast post type and global noindex, and `blog_public = 0`, were ignored. Per-post index/noindex still takes precedence. The sitemap cache is bumped when those options change.
+- Re-activation in the same request after deactivation no longer leaves the rewrite rules suppressed.
+
 ## 1.0.1 — 2026-12-10
 
 ### Fixed

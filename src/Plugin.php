@@ -127,6 +127,7 @@ final class Plugin {
 	 */
 	public function on_init(): void {
 		$this->router()->register_hooks();
+		( new Sitemaps\Page_Cache( $this->registry() ) )->register_hooks();
 		( new Index_Integration( $this->registry() ) )->register_hooks();
 		( new Schema_Output( $this->registry(), $this->detector ) )->register_hooks();
 		News_Sitemap_Provider::register_post_meta( $this->settings );

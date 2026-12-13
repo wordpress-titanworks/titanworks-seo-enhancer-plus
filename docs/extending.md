@@ -64,7 +64,9 @@ Implement `Schema_Provider`: return `is_front_page()` from `applies()`, return a
 | `twsep_news_sitemap_exclude_post` | filter | `(bool $excluded, WP_Post $post)`. |
 | `twsep_news_sitemap_entry` | filter | Entry tree for one URL. |
 | `twsep_is_post_noindex` | filter | `(bool $noindex, int $post_id)`. |
-| `twsep_sitemap_cache_ttl` | filter | Seconds, default 600. |
+| `twsep_sitemap_cache_ttl` | filter | Seconds, default and maximum 300; non-positive values disable storage. |
+| `twsep_page_cache_ttl` | filter | Page/proxy cache lifetime of sitemap responses in seconds, default 300, clamped to 0–300 (0 = no-cache). |
+| `twsep_seo_index_cache_cleared` | action | Fires after Rank Math/Yoast sitemap caches are cleared and LiteSpeed purge is requested. |
 | `twsep_robots_txt_sitemaps` | filter | Add `Sitemap:` lines (default true). |
 | `twsep_sitemap_index_entries` | filter | Add entries to Rank Math/Yoast index (default true). |
 | `twsep_schema_output_mode` | filter | `rank_math`, `yoast`, `standalone`, `none`. |

@@ -18,6 +18,8 @@ test.describe( 'news sitemap endpoint', () => {
 		expect( res.status() ).toBe( 200 );
 		expect( res.headers()[ 'content-type' ] ).toBe( 'application/xml; charset=UTF-8' );
 		expect( res.headers()[ 'x-robots-tag' ] ).toBe( 'noindex, follow' );
+		expect( res.headers()[ 'cache-control' ] ).toBe( 'public, max-age=300, s-maxage=300' );
+		expect( res.headers()[ 'x-litespeed-cache-control' ] ).toBe( 'public,max-age=300' );
 
 		const body = await res.text();
 		expect( body.startsWith( '<?xml version="1.0" encoding="UTF-8"?>' ) ).toBe( true );
