@@ -54,3 +54,10 @@ Append-only chronological engineering log.
 - `npm run check` and `npm run pot` passed after the matrix test additions. Both observed cache TTL regression tests had failed before the 300-second rendered-cache cap was implemented.
 - Production SSH connectivity is available, and the `titanworks` WordPress.org contributor identity was confirmed. Final ZIP Plugin Check, commit/push, GitHub release, production backup/deploy, and production verification remain to be completed.
 - Rebuilt the final 1.0.2 ZIP from source commit `02bb25c`: 37 files, 111,481 bytes; no tests, development files, docs, scripts, or local editor files were included. The official Plugin Check ran against the extracted built ZIP on PHP 8.1.34 / WP 6.7.2 with the expected plugin slug and reported “No errors found.” The built ZIP SHA-256 is `497ab342615eb27cda65e40b56c9a21662de0fab20a95018d77035334f053184`.
+
+### Release publication and deployment access — 2026-12-13
+
+- Pushed source commit `02bb25c` and package commit `8970d43` to `main`. Published GitHub release `v1.0.2` with the final ZIP attached.
+- Deployment has not been attempted because SSH authentication is unavailable in the current shell: there is no SSH key or agent, and a non-interactive connection to the supplied host/user was rejected. The prior password value is no longer available after context compaction. No production files or settings were changed.
+- Public unauthenticated checks returned 403 for the homepage and sitemap endpoints and 200 for `robots.txt`; these do not substitute for the requested authenticated production verification. Need SSH access restored to back up, install, purge LiteSpeed, verify, and roll back if needed.
+- GitHub reported 11 Dependabot alerts in development-only npm dependencies (`@wordpress/env` and transitive tooling). Those packages are not shipped in the 37-file plugin ZIP. No production PHP dependency is included in the alert list.
