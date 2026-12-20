@@ -19,4 +19,5 @@
 /scripts export-ignore
 /tests export-ignore
 /CHANGELOG.md export-ignore
+/README.md export-ignore
 /releases export-ignore
