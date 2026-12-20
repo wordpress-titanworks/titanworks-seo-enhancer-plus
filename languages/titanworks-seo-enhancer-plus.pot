@@ -2,40 +2,40 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: TitanWorks SEO Enhancer Plus 1.0.2\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/titanworks-seo-enhancer-plus\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T15:38:10+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-20T23:37:36+00:00\n"
+"Project-Id-Version: TitanWorks SEO Enhancer Plus 1.0.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/titanworks-seo-enhancer-plus\n"
 "X-Domain: titanworks-seo-enhancer-plus\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: titanworks-seo-enhancer-plus.php
+#: titanworks-seo-enhancer-plus.php:3
 msgid "TitanWorks SEO Enhancer Plus"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: titanworks-seo-enhancer-plus.php
+#: titanworks-seo-enhancer-plus.php:4
 msgid "https://github.com/administrakt0r/titanworks-seo-enhancer-plus"
 msgstr ""
 
 #. Description of the plugin
-#: titanworks-seo-enhancer-plus.php
+#: titanworks-seo-enhancer-plus.php:5
 msgid "News XML sitemap and NewsArticle structured data built on a modular dataset registry. Works standalone or alongside Rank Math and Yoast SEO."
 msgstr ""
 
 #. Author of the plugin
-#: titanworks-seo-enhancer-plus.php
+#: titanworks-seo-enhancer-plus.php:9
 msgid "TitanWorks"
 msgstr ""
 
 #. Author URI of the plugin
-#: titanworks-seo-enhancer-plus.php
+#: titanworks-seo-enhancer-plus.php:10
 msgid "https://profiles.wordpress.org/titanworks/"
 msgstr ""
 
@@ -47,108 +47,160 @@ msgstr ""
 msgid "Exclude from news sitemap and NewsArticle markup"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:56
-#: src/Admin/Settings_Page.php:57
+#: src/Admin/Settings_Page.php:59
+#: src/Admin/Settings_Page.php:60
 msgid "SEO Enhancer Plus"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:77
+#: src/Admin/Settings_Page.php:80
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:87
-#: src/Modules/News/News_Sitemap_Provider.php:74
+#: src/Admin/Settings_Page.php:90
+#: src/Modules/News/News_Sitemap_Provider.php:75
 msgid "News sitemap"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:88
+#: src/Admin/Settings_Page.php:91
 msgid "Enable news sitemap"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:89
+#: src/Admin/Settings_Page.php:92
 msgid "Publication name"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:90
+#: src/Admin/Settings_Page.php:93
 msgid "Publication language"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:91
-#: src/Admin/Settings_Page.php:233
+#: src/Admin/Settings_Page.php:94
+#: src/Admin/Settings_Page.php:299
 msgid "Post types"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:92
-#: src/Admin/Settings_Page.php:250
+#: src/Admin/Settings_Page.php:95
+#: src/Admin/Settings_Page.php:316
 msgid "Only these categories"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:93
-#: src/Admin/Settings_Page.php:257
+#: src/Admin/Settings_Page.php:96
+#: src/Admin/Settings_Page.php:323
 msgid "Exclude categories"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:95
+#: src/Admin/Settings_Page.php:98
 msgid "Structured data"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:96
+#: src/Admin/Settings_Page.php:99
 msgid "NewsArticle JSON-LD"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:104
+#: src/Admin/Settings_Page.php:107
 msgid "Sorry, you are not allowed to manage these settings."
 msgstr ""
 
-#: src/Admin/Settings_Page.php:126
+#: src/Admin/Settings_Page.php:129
 msgid "Lists articles published in the last 48 hours (max. 1,000) in the Google News sitemap format. Password-protected, non-public and noindex posts are always excluded."
 msgstr ""
 
-#: src/Admin/Settings_Page.php:132
+#: src/Admin/Settings_Page.php:135
 msgid "Sitemap URL:"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:137
+#: src/Admin/Settings_Page.php:140
 msgid "Submit this URL in Google Search Console. It is also listed in robots.txt and, when Rank Math or Yoast SEO is active, in their sitemap index."
 msgstr ""
 
+#: src/Admin/Settings_Page.php:163
+msgid "0 posts in last 48h — expected per Google News spec. Search Console may report \"Missing XML tag: url\" until a new article is published."
+msgstr ""
+
+#. translators: %d: number of eligible posts in the last 48 hours.
+#: src/Admin/Settings_Page.php:166
+#, php-format
+msgid "%d post"
+msgid_plural "%d posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: seconds remaining before the transient expires.
+#: src/Admin/Settings_Page.php:171
+#, php-format
+msgid "Hit (expires in %d s)"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:173
+msgid "Miss (rebuilt on next request)"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:176
+msgid "News sitemap diagnostics"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:179
+msgid "Eligible posts (last 48h)"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:184
+msgid "Last eligible post"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:189
+msgid "Active publication & language"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:195
+msgid "XML cache status"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:200
+msgid "Page-cache max TTL"
+msgstr ""
+
+#. translators: %d: maximum page cache TTL in seconds.
+#: src/Admin/Settings_Page.php:202
+#, php-format
+msgid "%d s"
+msgstr ""
+
 #. translators: %s: SEO plugin name.
-#: src/Admin/Settings_Page.php:151
+#: src/Admin/Settings_Page.php:217
 #, php-format
 msgid "%s is active. Its Article schema is upgraded to NewsArticle inside its own graph; no duplicate JSON-LD is printed."
 msgstr ""
 
 #. translators: %s: SEO plugin name.
-#: src/Admin/Settings_Page.php:155
+#: src/Admin/Settings_Page.php:221
 #, php-format
 msgid "%s is active and manages structured data. NewsArticle output is paused to avoid duplicate graphs."
 msgstr ""
 
-#: src/Admin/Settings_Page.php:158
+#: src/Admin/Settings_Page.php:224
 msgid "No SEO plugin detected. A standalone NewsArticle JSON-LD block is printed on single articles."
 msgstr ""
 
-#: src/Admin/Settings_Page.php:176
+#: src/Admin/Settings_Page.php:242
 msgid "Serve the news sitemap"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:183
+#: src/Admin/Settings_Page.php:249
 msgid "Mark single articles as NewsArticle"
 msgstr ""
 
-#: src/Admin/Settings_Page.php:211
+#: src/Admin/Settings_Page.php:277
 msgid "Must match the publication name shown in Google News. Leave empty to use the site title."
 msgstr ""
 
-#: src/Admin/Settings_Page.php:224
+#: src/Admin/Settings_Page.php:290
 msgid "ISO 639 language code, e.g. en, hr, de, zh-cn. Leave empty to derive it from the site language."
 msgstr ""
 
-#: src/Admin/Settings_Page.php:250
+#: src/Admin/Settings_Page.php:316
 msgid "Leave all unchecked to include every category."
 msgstr ""
 
-#: src/Admin/Settings_Page.php:257
+#: src/Admin/Settings_Page.php:323
 msgid "Posts in these categories are never listed."
 msgstr ""
 

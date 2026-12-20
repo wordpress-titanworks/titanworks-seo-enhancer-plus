@@ -9,7 +9,7 @@ namespace TitanWorks\SeoEnhancerPlus\Compat;
 
 use TitanWorks\SeoEnhancerPlus\Contracts\Sitemap_Provider;
 use TitanWorks\SeoEnhancerPlus\Plugin;
-use TitanWorks\SeoEnhancerPlus\Sitemaps\Router;
+use TitanWorks\SeoEnhancerPlus\Sitemaps\Page_Cache;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -43,9 +43,7 @@ final class Seo_Index_Cache {
 				$slugs[ $slug ] = true;
 			}
 		}
-		foreach ( array_keys( $slugs ) as $slug ) {
-			do_action( 'litespeed_purge_url', Router::url( $slug ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache API hook.
-		}
+		Page_Cache::purge_urls( array_keys( $slugs ) );
 
 		/**
 		 * Fires after third-party sitemap index caches were cleared.

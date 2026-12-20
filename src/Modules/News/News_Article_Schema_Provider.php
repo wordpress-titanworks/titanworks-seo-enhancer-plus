@@ -118,18 +118,19 @@ final class News_Article_Schema_Provider implements Schema_Provider {
 		}
 
 		$piece = array(
-			'@type'            => 'NewsArticle',
-			'@id'              => $url . '#newsarticle',
-			'headline'         => $headline,
-			'datePublished'    => (string) get_post_time( DATE_W3C, true, $post ),
-			'dateModified'     => (string) get_post_modified_time( DATE_W3C, true, $post ),
-			'mainEntityOfPage' => array(
+			'@type'               => 'NewsArticle',
+			'@id'                 => $url . '#newsarticle',
+			'headline'            => $headline,
+			'datePublished'       => (string) get_post_time( DATE_W3C, true, $post ),
+			'dateModified'        => (string) get_post_modified_time( DATE_W3C, true, $post ),
+			'mainEntityOfPage'    => array(
 				'@type' => 'WebPage',
 				'@id'   => $url,
 			),
-			'inLanguage'       => str_replace( '_', '-', get_locale() ),
-			'author'           => $this->author( $post ),
-			'publisher'        => $this->publisher(),
+			'inLanguage'          => str_replace( '_', '-', get_locale() ),
+			'isAccessibleForFree' => true,
+			'author'              => $this->author( $post ),
+			'publisher'           => $this->publisher(),
 		);
 
 		$excerpt = wp_strip_all_tags( get_the_excerpt( $post ) );
@@ -204,10 +205,10 @@ final class News_Article_Schema_Provider implements Schema_Provider {
 	}
 
 	/**
-	 * Featured image URLs.
+	 * Featured image entities with dimensions when available.
 	 *
 	 * @param \WP_Post $post Post.
-	 * @return array<int, string>
+	 * @return array<int, array<string, int|string>>
 	 */
 	private function images( \WP_Post $post ): array {
 		$thumb_id = (int) get_post_thumbnail_id( $post );
@@ -215,7 +216,18 @@ final class News_Article_Schema_Provider implements Schema_Provider {
 			return array();
 		}
 		$src = wp_get_attachment_image_src( $thumb_id, 'full' );
-		return is_array( $src ) ? array( $src[0] ) : array();
+		if ( ! is_array( $src ) || '' === $src[0] ) {
+			return array();
+		}
+		$image = array(
+			'@type' => 'ImageObject',
+			'url'   => $src[0],
+		);
+		if ( (int) $src[1] > 0 && (int) $src[2] > 0 ) {
+			$image['width']  = (int) $src[1];
+			$image['height'] = (int) $src[2];
+		}
+		return array( $image );
 	}
 
 	/**

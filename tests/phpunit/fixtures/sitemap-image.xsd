@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Local test fixture modelled on https://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd. -->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.google.com/schemas/sitemap-image/1.1"
+	xmlns="http://www.google.com/schemas/sitemap-image/1.1"
+	elementFormDefault="qualified">
+	<xsd:element name="image">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="loc" type="xsd:anyURI"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

@@ -121,7 +121,7 @@ final class Settings {
 	public function publication_language(): string {
 		$lang = (string) $this->get( 'news_language' );
 		if ( '' !== $lang ) {
-			return $lang;
+			return self::locale_to_news_language( $lang );
 		}
 		return self::locale_to_news_language( get_locale() );
 	}
@@ -131,12 +131,12 @@ final class Settings {
 	 *
 	 * Google News expects ISO 639-1/639-2 codes, except Chinese which uses `zh-cn` / `zh-tw`.
 	 *
-	 * @param string $locale WordPress locale.
+	 * @param string $locale WordPress locale or user-entered language code.
 	 */
 	public static function locale_to_news_language( string $locale ): string {
-		$locale = strtolower( str_replace( '_', '-', $locale ) );
+		$locale = strtolower( trim( str_replace( '_', '-', $locale ) ) );
 		if ( str_starts_with( $locale, 'zh-' ) ) {
-			return in_array( $locale, array( 'zh-tw', 'zh-hk' ), true ) ? 'zh-tw' : 'zh-cn';
+			return in_array( $locale, array( 'zh-tw', 'zh-hk', 'zh-hant' ), true ) ? 'zh-tw' : 'zh-cn';
 		}
 		$parts = explode( '-', $locale );
 		$code  = $parts[0];
@@ -162,7 +162,7 @@ final class Settings {
 		$clean['news_publication_name'] = mb_substr( $name, 0, 200 );
 
 		$lang                   = isset( $input['news_language'] ) && is_scalar( $input['news_language'] ) ? strtolower( sanitize_text_field( (string) $input['news_language'] ) ) : '';
-		$clean['news_language'] = 1 === preg_match( '/^[a-z]{2,3}(-[a-z]{2})?$/', $lang ) ? $lang : '';
+		$clean['news_language'] = 1 === preg_match( '/^[a-z]{2,3}([-_][a-z]{2,4})?$/', $lang ) ? self::locale_to_news_language( $lang ) : '';
 
 		$allowed_types = array_keys( self::eligible_post_types() );
 		$types         = isset( $input['news_post_types'] ) && is_array( $input['news_post_types'] ) ? array_map( 'sanitize_key', array_filter( $input['news_post_types'], 'is_string' ) ) : array();

@@ -8,8 +8,11 @@
 namespace TitanWorks\SeoEnhancerPlus\Admin;
 
 use TitanWorks\SeoEnhancerPlus\Compat\Seo_Plugin_Detector;
+use TitanWorks\SeoEnhancerPlus\Modules\News\News_Sitemap_Provider;
 use TitanWorks\SeoEnhancerPlus\Schema\Schema_Output;
 use TitanWorks\SeoEnhancerPlus\Settings\Settings;
+use TitanWorks\SeoEnhancerPlus\Sitemaps\Cache;
+use TitanWorks\SeoEnhancerPlus\Sitemaps\Page_Cache;
 use TitanWorks\SeoEnhancerPlus\Sitemaps\Router;
 use TitanWorks\SeoEnhancerPlus\Plugin;
 
@@ -135,7 +138,70 @@ final class Settings_Page {
 				);
 			}
 			echo '<p class="description">' . esc_html__( 'Submit this URL in Google Search Console. It is also listed in robots.txt and, when Rank Math or Yoast SEO is active, in their sitemap index.', 'titanworks-seo-enhancer-plus' ) . '</p>';
+			$news_provider = Plugin::instance()->registry()->get( 'news-sitemap' );
+			if ( $news_provider instanceof News_Sitemap_Provider && $news_provider->is_enabled() ) {
+				$this->render_news_diagnostics( $news_provider );
+			}
 		}
+	}
+
+	/**
+	 * Render a compact live diagnostics table for the news sitemap.
+	 *
+	 * @param News_Sitemap_Provider $provider News sitemap provider.
+	 */
+	private function render_news_diagnostics( News_Sitemap_Provider $provider ): void {
+		$posts        = $provider->get_posts();
+		$count        = count( $posts );
+		$last_post    = $posts[0] ?? null;
+		$last_ts      = $last_post instanceof \WP_Post ? get_post_time( 'U', true, $last_post ) : false;
+		$format       = (string) get_option( 'date_format', 'Y-m-d' ) . ' ' . (string) get_option( 'time_format', 'H:i' );
+		$last_label   = is_numeric( $last_ts ) ? wp_date( $format, (int) $last_ts ) : '';
+		$cache_status = Cache::status( $provider->slug() );
+
+		if ( 0 === $count ) {
+			$count_text = __( '0 posts in last 48h — expected per Google News spec. Search Console may report "Missing XML tag: url" until a new article is published.', 'titanworks-seo-enhancer-plus' );
+		} else {
+			/* translators: %d: number of eligible posts in the last 48 hours. */
+			$count_text = sprintf( _n( '%d post', '%d posts', $count, 'titanworks-seo-enhancer-plus' ), $count );
+		}
+
+		if ( $cache_status['hit'] ) {
+			/* translators: %d: seconds remaining before the transient expires. */
+			$cache_text = sprintf( __( 'Hit (expires in %d s)', 'titanworks-seo-enhancer-plus' ), $cache_status['ttl_remaining'] );
+		} else {
+			$cache_text = __( 'Miss (rebuilt on next request)', 'titanworks-seo-enhancer-plus' );
+		}
+
+		echo '<table class="widefat striped" style="max-width:680px;margin:12px 0;" aria-label="' . esc_attr__( 'News sitemap diagnostics', 'titanworks-seo-enhancer-plus' ) . '"><tbody>';
+		printf(
+			'<tr><th scope="row">%1$s</th><td>%2$s</td></tr>',
+			esc_html__( 'Eligible posts (last 48h)', 'titanworks-seo-enhancer-plus' ),
+			esc_html( $count_text )
+		);
+		printf(
+			'<tr><th scope="row">%1$s</th><td>%2$s</td></tr>',
+			esc_html__( 'Last eligible post', 'titanworks-seo-enhancer-plus' ),
+			esc_html( '' !== (string) $last_label ? (string) $last_label : '—' )
+		);
+		printf(
+			'<tr><th scope="row">%1$s</th><td>%2$s (%3$s)</td></tr>',
+			esc_html__( 'Active publication & language', 'titanworks-seo-enhancer-plus' ),
+			esc_html( $this->settings->publication_name() ),
+			esc_html( $this->settings->publication_language() )
+		);
+		printf(
+			'<tr><th scope="row">%1$s</th><td>%2$s</td></tr>',
+			esc_html__( 'XML cache status', 'titanworks-seo-enhancer-plus' ),
+			esc_html( $cache_text )
+		);
+		printf(
+			'<tr><th scope="row">%1$s</th><td>%2$s</td></tr>',
+			esc_html__( 'Page-cache max TTL', 'titanworks-seo-enhancer-plus' ),
+			/* translators: %d: maximum page cache TTL in seconds. */
+			esc_html( sprintf( __( '%d s', 'titanworks-seo-enhancer-plus' ), Page_Cache::ttl() ) )
+		);
+		echo '</tbody></table>';
 	}
 
 	/**
@@ -217,7 +283,7 @@ final class Settings_Page {
 	 */
 	public function field_language(): void {
 		printf(
-			'<input type="text" class="small-text" id="twsep_news_language" name="%1$s" value="%2$s" placeholder="%3$s" aria-describedby="twsep_news_language_desc" maxlength="6" pattern="[a-z]{2,3}(-[a-z]{2})?" /><p class="description" id="twsep_news_language_desc">%4$s</p>',
+			'<input type="text" class="small-text" id="twsep_news_language" name="%1$s" value="%2$s" placeholder="%3$s" aria-describedby="twsep_news_language_desc" maxlength="8" pattern="[a-zA-Z]{2,3}([-_][a-zA-Z]{2,4})?" /><p class="description" id="twsep_news_language_desc">%4$s</p>',
 			esc_attr( $this->name( 'news_language' ) ),
 			esc_attr( (string) $this->settings->get( 'news_language' ) ),
 			esc_attr( Settings::locale_to_news_language( get_locale() ) ),

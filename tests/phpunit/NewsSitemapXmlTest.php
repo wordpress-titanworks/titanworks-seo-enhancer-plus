@@ -83,8 +83,75 @@ class NewsSitemapXmlTest extends Test_Case {
 
 	public function test_language_derived_from_locale(): void {
 		$this->assertSame( 'zh-cn', \TitanWorks\SeoEnhancerPlus\Settings\Settings::locale_to_news_language( 'zh_CN' ) );
+		$this->assertSame( 'zh-cn', \TitanWorks\SeoEnhancerPlus\Settings\Settings::locale_to_news_language( 'zh-hans' ) );
 		$this->assertSame( 'zh-tw', \TitanWorks\SeoEnhancerPlus\Settings\Settings::locale_to_news_language( 'zh_TW' ) );
+		$this->assertSame( 'zh-tw', \TitanWorks\SeoEnhancerPlus\Settings\Settings::locale_to_news_language( 'zh-hk' ) );
+		$this->assertSame( 'zh-tw', \TitanWorks\SeoEnhancerPlus\Settings\Settings::locale_to_news_language( 'zh-hant' ) );
 		$this->assertSame( 'de', \TitanWorks\SeoEnhancerPlus\Settings\Settings::locale_to_news_language( 'de_DE_formal' ) );
 		$this->assertSame( 'en', \TitanWorks\SeoEnhancerPlus\Settings\Settings::locale_to_news_language( 'en_US' ) );
+	}
+
+	public function test_saved_regional_language_is_normalized_for_xsd(): void {
+		$this->set_settings( array( 'news_language' => 'en-us' ) );
+		$this->post_aged( 60, array( 'post_title' => 'Regional lang story' ) );
+
+		$doc = $this->load( $this->render() );
+		$this->assert_schema_valid( $doc );
+
+		$xpath = new \DOMXPath( $doc );
+		$xpath->registerNamespace( 'n', 'http://www.google.com/schemas/sitemap-news/0.9' );
+		$this->assertSame( 'en', $xpath->evaluate( 'string(//n:publication/n:language)' ) );
+	}
+
+	public function test_trailing_title_separators_are_stripped(): void {
+		$this->post_aged( 60, array( 'post_title' => 'Breaking Story | - : ' ) );
+
+		$doc = $this->load( $this->render() );
+		$this->assert_schema_valid( $doc );
+
+		$xpath = new \DOMXPath( $doc );
+		$xpath->registerNamespace( 'n', 'http://www.google.com/schemas/sitemap-news/0.9' );
+		$this->assertSame( 'Breaking Story', $xpath->evaluate( 'string(//n:title)' ) );
+	}
+
+	public function test_featured_image_extension_is_valid_and_filterable(): void {
+		$id       = $this->post_aged( 60, array( 'post_title' => 'Photo story' ) );
+		$thumb_id = self::factory()->attachment->create_object(
+			array(
+				'file'           => 'photo.jpg',
+				'post_mime_type' => 'image/jpeg',
+				'post_status'    => 'inherit',
+				'post_parent'    => $id,
+			)
+		);
+		update_post_meta(
+			$thumb_id,
+			'_wp_attachment_metadata',
+			array(
+				'width'  => 1600,
+				'height' => 900,
+				'file'   => 'photo.jpg',
+			)
+		);
+		set_post_thumbnail( $id, $thumb_id );
+
+		$xml = $this->render();
+		$this->assertStringContainsString( 'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"', $xml );
+		$doc = $this->load( $xml );
+		$this->assert_schema_valid( $doc );
+
+		$xpath = new \DOMXPath( $doc );
+		$xpath->registerNamespace( 'image', 'http://www.google.com/schemas/sitemap-image/1.1' );
+		$this->assertStringContainsString( 'photo.jpg', (string) $xpath->evaluate( 'string(//image:image/image:loc)' ) );
+
+		add_filter( 'twsep_news_sitemap_include_images', '__return_false' );
+		\TitanWorks\SeoEnhancerPlus\Sitemaps\Cache::bump();
+		try {
+			$no_img = $this->render();
+			$this->assertStringNotContainsString( 'xmlns:image=', $no_img );
+			$this->assertStringNotContainsString( '<image:image>', $no_img );
+		} finally {
+			remove_filter( 'twsep_news_sitemap_include_images', '__return_false' );
+		}
 	}
 }

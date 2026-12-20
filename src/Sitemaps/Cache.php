@@ -7,6 +7,8 @@
 
 namespace TitanWorks\SeoEnhancerPlus\Sitemaps;
 
+use TitanWorks\SeoEnhancerPlus\Plugin;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -70,10 +72,40 @@ final class Cache {
 	}
 
 	/**
-	 * Invalidate every cached sitemap.
+	 * Invalidate every cached sitemap and queue a single upstream page-cache purge.
 	 */
 	public static function bump(): void {
 		update_option( self::VERSION_OPTION, self::version() + 1, false );
+		if ( false === has_action( 'shutdown', array( self::class, 'purge_page_caches' ) ) ) {
+			add_action( 'shutdown', array( self::class, 'purge_page_caches' ) );
+		}
+	}
+
+	/**
+	 * Purge active sitemap URLs from upstream page caches (e.g. LiteSpeed).
+	 */
+	public static function purge_page_caches(): void {
+		remove_action( 'shutdown', array( self::class, 'purge_page_caches' ) );
+		$slugs = array_keys( Plugin::instance()->registry()->active_sitemaps() );
+		Page_Cache::purge_urls( $slugs );
+	}
+
+	/**
+	 * Read-only cache status for a sitemap slug.
+	 *
+	 * @param string $slug Sitemap slug.
+	 * @return array{hit: bool, expires_at: int|null, ttl_remaining: int}
+	 */
+	public static function status( string $slug ): array {
+		$key     = self::key( $slug );
+		$hit     = is_string( get_transient( $key ) );
+		$timeout = $hit ? (int) get_option( '_transient_timeout_' . $key, 0 ) : 0;
+		$expires = $timeout > 0 ? $timeout : null;
+		return array(
+			'hit'           => $hit,
+			'expires_at'    => $expires,
+			'ttl_remaining' => null !== $expires ? max( 0, $expires - time() ) : 0,
+		);
 	}
 
 	/**

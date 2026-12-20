@@ -48,6 +48,13 @@ class SettingsAndRegistryTest extends Test_Case {
 		$this->assertSame( array_keys( Settings::defaults() ), array_keys( $clean ) );
 	}
 
+	public function test_sanitize_normalizes_regional_language_codes(): void {
+		$settings = new Settings();
+		$this->assertSame( 'en', $settings->sanitize( array( 'news_language' => 'en-US' ) )['news_language'] );
+		$this->assertSame( 'zh-tw', $settings->sanitize( array( 'news_language' => 'zh_HK' ) )['news_language'] );
+		$this->assertSame( 'zh-cn', $settings->sanitize( array( 'news_language' => 'zh-hans' ) )['news_language'] );
+	}
+
 	public function test_publication_name_falls_back_to_site_name(): void {
 		update_option( 'blogname', 'My Site' );
 		$this->assertSame( 'My Site', ( new Settings() )->publication_name() );

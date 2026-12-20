@@ -128,4 +128,17 @@ final class Page_Cache {
 			header( $name . ': ' . $value, true );
 		}
 	}
+
+	/**
+	 * Ask upstream page caches (e.g. LiteSpeed) to purge the given sitemap URLs.
+	 *
+	 * @param array<int, string> $slugs Sitemap slugs.
+	 */
+	public static function purge_urls( array $slugs ): void {
+		foreach ( array_unique( $slugs ) as $slug ) {
+			if ( 1 === preg_match( '/^[a-z0-9-]+$/', $slug ) ) {
+				do_action( 'litespeed_purge_url', Router::url( $slug ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache API hook.
+			}
+		}
+	}
 }

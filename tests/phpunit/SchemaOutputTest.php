@@ -60,8 +60,36 @@ class SchemaOutputTest extends Test_Case {
 		$this->assertSame( 'Headline here', $piece['headline'] );
 		$this->assertSame( 'Breakout </script><script>alert(1)</script>', $piece['alternativeHeadline'], 'Decoded JSON round-trips the raw value.' );
 		$this->assertSame( get_post_time( DATE_W3C, true, $this->post_id ), $piece['datePublished'] );
+		$this->assertTrue( $piece['isAccessibleForFree'] );
 		$this->assertArrayHasKey( 'publisher', $piece );
 		$this->assertArrayHasKey( 'author', $piece );
+	}
+
+	public function test_featured_image_uses_image_object_with_dimensions(): void {
+		$thumb_id = self::factory()->attachment->create_object(
+			array(
+				'file'           => 'hero.jpg',
+				'post_mime_type' => 'image/jpeg',
+				'post_status'    => 'inherit',
+				'post_parent'    => $this->post_id,
+			)
+		);
+		update_post_meta(
+			$thumb_id,
+			'_wp_attachment_metadata',
+			array(
+				'width'  => 1400,
+				'height' => 933,
+				'file'   => 'hero.jpg',
+			)
+		);
+		set_post_thumbnail( $this->post_id, $thumb_id );
+
+		$piece = Plugin::instance()->registry()->get( 'news-article-schema' )->build( get_post( $this->post_id ) );
+		$this->assertSame( 'ImageObject', $piece['image'][0]['@type'] );
+		$this->assertStringContainsString( 'hero.jpg', $piece['image'][0]['url'] );
+		$this->assertSame( 1400, $piece['image'][0]['width'] );
+		$this->assertSame( 933, $piece['image'][0]['height'] );
 	}
 
 	public function test_disabled_toggle_outputs_nothing(): void {

@@ -32,6 +32,10 @@ test.describe( 'settings screen', () => {
 		await expect( page.locator( '#twsep_news_publication_name' ) ).toHaveValue( 'E2E Gazette' );
 		await expect( page.locator( '#twsep_news_language' ) ).toHaveValue( 'hr' );
 		await expect( page.locator( '#twsep_news_article_schema_enabled' ) ).toBeChecked();
+		const diagnostics = page.locator( 'table[aria-label="News sitemap diagnostics"]' );
+		await expect( diagnostics ).toBeVisible();
+		await expect( diagnostics ).toContainText( 'E2E Gazette (hr)' );
+		await expect( diagnostics ).toContainText( '300 s' );
 
 		const stored = JSON.parse( wp( 'option', 'get', 'twsep_settings', '--format=json' ) );
 		expect( stored.news_publication_name ).toBe( 'E2E Gazette' );

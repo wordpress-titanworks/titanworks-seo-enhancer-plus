@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. The WordPress.org changelog lives in `readme.txt`.
 
+## 1.0.3 — 2026-12-21
+
+### Added
+- Live diagnostics table on **Settings → SEO Enhancer Plus** showing eligible 48-hour post count (with an explicit empty-window note), last eligible post timestamp, active publication name and language, XML transient cache hit/TTL status, and page-cache max TTL.
+- Optional `<image:image><image:loc>` tags for public featured images in the news sitemap (`xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"`), filterable via `twsep_news_sitemap_include_images`.
+- `Cache::status( string $slug )` and `Page_Cache::purge_urls( array $slugs )` helpers.
+- `NewsArticle` JSON-LD `isAccessibleForFree: true` and `ImageObject` metadata (`url`, `width`, `height`) when featured image dimensions are available.
+
+### Fixed
+- `Cache::bump()` now queues a single coalesced `shutdown` call to `Page_Cache::purge_urls()`, firing `litespeed_purge_url` when posts are published, updated, unpublished, deleted, or excluded so newly published articles appear immediately.
+- `Settings::sanitize()`, `Settings::publication_language()`, and `Settings::locale_to_news_language()` now normalize regional subtags (e.g. `en-US` → `en`, `zh_HK`/`zh-hant` → `zh-tw`, `zh-hans` → `zh-cn`) so `<news:language>` always satisfies Google News XSD validation.
+- `<news:title>` now strips excessive trailing separators (`|`, `:`, `-`, `–`, `—`) without altering internal punctuation or emptying punctuation-only titles.
+
 ## 1.0.2 — 2026-12-13
 
 ### Fixed

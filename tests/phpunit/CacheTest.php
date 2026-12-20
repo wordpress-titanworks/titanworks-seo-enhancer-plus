@@ -11,11 +11,18 @@ use TitanWorks\SeoEnhancerPlus\Modules\News\News_Sitemap_Provider;
 use TitanWorks\SeoEnhancerPlus\Plugin;
 use TitanWorks\SeoEnhancerPlus\Settings\Settings;
 use TitanWorks\SeoEnhancerPlus\Sitemaps\Cache;
+use TitanWorks\SeoEnhancerPlus\Sitemaps\Router;
 
 /**
  * @covers \TitanWorks\SeoEnhancerPlus\Sitemaps\Cache
  */
 class CacheTest extends Test_Case {
+
+	public function tear_down(): void {
+		remove_all_actions( 'litespeed_purge_url' );
+		remove_action( 'shutdown', array( Cache::class, 'purge_page_caches' ) );
+		parent::tear_down();
+	}
 
 	private function xml(): string {
 		$provider = Plugin::instance()->registry()->active_sitemaps()['news'];
@@ -23,8 +30,45 @@ class CacheTest extends Test_Case {
 	}
 
 	public function test_render_is_cached(): void {
+		$this->assertFalse( Cache::status( 'news' )['hit'] );
 		$this->xml();
 		$this->assertNotNull( Cache::get( 'news' ) );
+		$status = Cache::status( 'news' );
+		$this->assertTrue( $status['hit'] );
+		$this->assertGreaterThan( 0, $status['ttl_remaining'] );
+		$this->assertLessThanOrEqual( 300, $status['ttl_remaining'] );
+	}
+
+	public function test_bump_queues_single_page_cache_purge(): void {
+		$purged = array();
+		add_action(
+			'litespeed_purge_url',
+			static function ( $url ) use ( &$purged ) {
+				$purged[] = $url;
+			}
+		);
+
+		Cache::bump();
+		Cache::bump();
+		$this->assertSame( array(), $purged );
+		$this->assertNotFalse( has_action( 'shutdown', array( Cache::class, 'purge_page_caches' ) ) );
+
+		Cache::purge_page_caches();
+		$this->assertSame( array( Router::url( 'news' ) ), $purged );
+	}
+
+	public function test_publish_triggers_page_cache_purge(): void {
+		$purged = array();
+		add_action(
+			'litespeed_purge_url',
+			static function ( $url ) use ( &$purged ) {
+				$purged[] = $url;
+			}
+		);
+
+		$this->post_aged( 60, array( 'post_title' => 'Purge me' ) );
+		Cache::purge_page_caches();
+		$this->assertContains( Router::url( 'news' ), $purged );
 	}
 
 	public function test_rendered_xml_cache_expires_within_five_minutes(): void {

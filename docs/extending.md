@@ -62,6 +62,7 @@ Implement `Schema_Provider`: return `is_front_page()` from `applies()`, return a
 | `twsep_news_max_urls` | filter | Default 1000, clamped to 1–1000. |
 | `twsep_news_sitemap_query_args` | filter | `WP_Query` args. |
 | `twsep_news_sitemap_exclude_post` | filter | `(bool $excluded, WP_Post $post)`. |
+| `twsep_news_sitemap_include_images` | filter | Emit `<image:image><image:loc>` for public featured images (default true). |
 | `twsep_news_sitemap_entry` | filter | Entry tree for one URL. |
 | `twsep_is_post_noindex` | filter | `(bool $noindex, int $post_id)`. |
 | `twsep_sitemap_cache_ttl` | filter | Seconds, default and maximum 300; non-positive values disable storage. |

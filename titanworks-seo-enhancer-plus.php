@@ -3,7 +3,7 @@
  * Plugin Name:       TitanWorks SEO Enhancer Plus
  * Plugin URI:        https://github.com/administrakt0r/titanworks-seo-enhancer-plus
  * Description:       News XML sitemap and NewsArticle structured data built on a modular dataset registry. Works standalone or alongside Rank Math and Yoast SEO.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 6.7
  * Requires PHP:      8.1
  * Author:            TitanWorks
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TWSEP_VERSION', '1.0.2' );
+define( 'TWSEP_VERSION', '1.0.3' );
 define( 'TWSEP_FILE', __FILE__ );
 define( 'TWSEP_DIR', plugin_dir_path( __FILE__ ) );
 

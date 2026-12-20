@@ -21,6 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class News_Sitemap_Provider implements Sitemap_Provider {
 
 	public const NEWS_NS      = 'http://www.google.com/schemas/sitemap-news/0.9';
+	public const IMAGE_NS     = 'http://www.google.com/schemas/sitemap-image/1.1';
 	public const EXCLUDE_META = '_twsep_news_exclude';
 
 	/**
@@ -103,10 +104,26 @@ final class News_Sitemap_Provider implements Sitemap_Provider {
 	}
 
 	/**
+	 * Whether to include Google Image sitemap tags for public featured images.
+	 */
+	private function include_images(): bool {
+		/**
+		 * Filter whether to include `<image:image>` tags for featured images in the news sitemap.
+		 *
+		 * @param bool $include Default true.
+		 */
+		return (bool) apply_filters( 'twsep_news_sitemap_include_images', true );
+	}
+
+	/**
 	 * {@inheritDoc}
 	 */
 	public function namespaces(): array {
-		return array( 'news' => self::NEWS_NS );
+		$namespaces = array( 'news' => self::NEWS_NS );
+		if ( $this->include_images() ) {
+			$namespaces['image'] = self::IMAGE_NS;
+		}
+		return $namespaces;
 	}
 
 	/**
@@ -157,45 +174,91 @@ final class News_Sitemap_Provider implements Sitemap_Provider {
 	}
 
 	/**
+	 * Build a clean `<news:title>` value without HTML tags, excessive whitespace, or trailing separators.
+	 *
+	 * @param \WP_Post $post Post.
+	 */
+	private function sanitize_title( \WP_Post $post ): string {
+		$raw     = html_entity_decode( get_the_title( $post ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$title   = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $raw ) ) );
+		$trimmed = trim( (string) preg_replace( '/[\s|:\-\x{2013}\x{2014}]+$/u', '', $title ) );
+		return '' !== $trimmed ? $trimmed : $title;
+	}
+
+	/**
+	 * Public featured image URL for `<image:image>`, or empty string.
+	 *
+	 * @param \WP_Post $post Post.
+	 */
+	private function featured_image_url( \WP_Post $post ): string {
+		$thumb_id = (int) get_post_thumbnail_id( $post );
+		if ( $thumb_id <= 0 ) {
+			return '';
+		}
+		if ( ! in_array( get_post_status( $thumb_id ), array( 'inherit', 'publish' ), true ) ) {
+			return '';
+		}
+		$url = wp_get_attachment_image_url( $thumb_id, 'full' );
+		return is_string( $url ) ? $url : '';
+	}
+
+	/**
 	 * {@inheritDoc}
 	 */
 	public function get_entries(): array {
-		$name     = $this->settings->publication_name();
-		$language = $this->settings->publication_language();
-		$entries  = array();
+		$name           = $this->settings->publication_name();
+		$language       = $this->settings->publication_language();
+		$include_images = $this->include_images();
+		$entries        = array();
 
 		foreach ( $this->get_posts() as $post ) {
-			$title = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( html_entity_decode( get_the_title( $post ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) ) );
-			$entry = array(
-				'loc'      => (string) get_permalink( $post ),
-				'children' => array(
-					array(
-						'name'     => 'news:news',
-						'children' => array(
-							array(
-								'name'     => 'news:publication',
-								'children' => array(
-									array(
-										'name'  => 'news:name',
-										'value' => $name,
-									),
-									array(
-										'name'  => 'news:language',
-										'value' => $language,
-									),
+			$children = array(
+				array(
+					'name'     => 'news:news',
+					'children' => array(
+						array(
+							'name'     => 'news:publication',
+							'children' => array(
+								array(
+									'name'  => 'news:name',
+									'value' => $name,
+								),
+								array(
+									'name'  => 'news:language',
+									'value' => $language,
 								),
 							),
-							array(
-								'name'  => 'news:publication_date',
-								'value' => (string) get_post_time( DATE_W3C, true, $post ),
-							),
-							array(
-								'name'  => 'news:title',
-								'value' => $title,
-							),
+						),
+						array(
+							'name'  => 'news:publication_date',
+							'value' => (string) get_post_time( DATE_W3C, true, $post ),
+						),
+						array(
+							'name'  => 'news:title',
+							'value' => $this->sanitize_title( $post ),
 						),
 					),
 				),
+			);
+
+			if ( $include_images ) {
+				$image_url = $this->featured_image_url( $post );
+				if ( '' !== $image_url ) {
+					$children[] = array(
+						'name'     => 'image:image',
+						'children' => array(
+							array(
+								'name'  => 'image:loc',
+								'value' => $image_url,
+							),
+						),
+					);
+				}
+			}
+
+			$entry = array(
+				'loc'      => (string) get_permalink( $post ),
+				'children' => $children,
 			);
 
 			/**
